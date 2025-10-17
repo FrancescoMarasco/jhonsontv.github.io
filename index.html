@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Pannello Coda Twitch</title>
+<script type="module">
+import { getQueue, addUser, removeUser, resetQueue, subscribe } from "./queue.js";
+
+const nameInput = document.getElementById("name");
+const listEl = document.getElementById("queue");
+
+function render(list) {
+  listEl.innerHTML = "";
+  if (list.length === 0) listEl.innerHTML = "<li>Nessuno in coda</li>";
+  list.forEach(user => {
+    const li = document.createElement("li");
+    li.textContent = user;
+    listEl.appendChild(li);
+  });
+}
+
+window.addUser = async () => {
+  const name = nameInput.value.trim();
+  if (!name) return;
+  await addUser(name);
+  nameInput.value = "";
+};
+
+window.removeUser = async () => {
+  const name = nameInput.value.trim();
+  if (!name) return;
+  await removeUser(name);
+  nameInput.value = "";
+};
+
+window.resetQueue = async () => {
+  await resetQueue();
+};
+
+subscribe(render);
+</script>
+<style>
+body { background: #111; color: #fff; font-family: sans-serif; text-align: center; padding-top: 20px; }
+input, button { padding: 6px; margin: 4px; border-radius: 5px; }
+ul { list-style: none; padding: 0; }
+li { background: #333; padding: 8px; border-radius: 5px; margin: 3px auto; width: 200px; }
+</style>
+</head>
+<body>
+  <h2>🎮 Gestione Coda Twitch</h2>
+  <input id="name" placeholder="Nome utente">
+  <button onclick="addUser()">➕ Aggiungi</button>
+  <button onclick="removeUser()">➖ Rimuovi</button>
+  <button onclick="resetQueue()">🗑️ Reset</button>
+  <ul id="queue"></ul>
+</body>
+</html>
